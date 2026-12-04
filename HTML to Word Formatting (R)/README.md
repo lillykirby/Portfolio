@@ -25,4 +25,5 @@ When you run `HTML Parsing Demo.R`, the script checks whether `officer` and `tid
 
 1. Open `HTML Parsing Demo.R`.
 2. **Update the working directory:** Change the `wd` path near the top of the script (`wd <- "..."`) to match the folder on your computer where `HTML Parsing Function.R` is saved.
-3. Run the script to generate `HTML Parsing Demo.docx` in your working directory.
+3. ***OPTIONALLY:*** Change `convert_to_pdf <- FALSE` to `TRUE` and install the package `doconv` if you would like to generate the PDF file. This may require running Powershell as an administrator and running the line `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`. However, the PDF generation is primarily for the purpose of visibility on the GitHub repository.
+4. Run the script to generate `HTML Parsing Demo.docx` in your working directory.

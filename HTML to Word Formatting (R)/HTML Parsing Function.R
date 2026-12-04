@@ -102,7 +102,7 @@ html_parse <- function(string,
       color = coalesce(color, color_default),
       txt_size = coalesce(txt_size, parse_number(as.character(txt_size_default)))
     ) %>%
-    filter(!is_html)
+    dplyr::filter(!is_html)
   
   for (n in 1:nrow(chunks)) {
     # ----- Apply formatting -----

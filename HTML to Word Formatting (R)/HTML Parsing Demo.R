@@ -2,7 +2,7 @@
 rm(list = ls())
 
 # SET WORKING DIRECTORY TO YOURS
-wd <- "C:/Github/Portfolio/HTML Parsing (R)"
+wd <- "C:/GitHub/Portfolio/HTML to Word Formatting (R)"
 setwd(wd)
 
 # Load required packages. Install if missing
@@ -57,7 +57,7 @@ sample4 <- paste0(
   "<span style='color: #FF0000; background-color: lightgreen;'>one red phrase highlighted in light green</span></b>."
 )
   
-# Define default format
+# Define default format for sample input text
 format_default <- fp_text(
   color = "black", 
   bold = FALSE,
@@ -75,27 +75,39 @@ doc <- read_docx() %>%
     body_add_fpar(fpar(ftext(as.character(sample1), prop = format_default))) %>%
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     body_add_fpar(fpar(ftext("Sample 1 Output:", prop = format_label))) %>%
-    body_add_fpar(html_parse(sample1)) %>%
+    body_add_fpar(html_parse(sample1)) %>% # Example usage
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     # Sample 2
     body_add_fpar(fpar(ftext("Sample 2 Input:", prop = format_label))) %>%
     body_add_fpar(fpar(ftext(as.character(sample2), prop = format_default))) %>%
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     body_add_fpar(fpar(ftext("Sample 2 Output:", prop = format_label))) %>%
-    body_add_fpar(html_parse(sample2)) %>%
+    body_add_fpar(html_parse(sample2)) %>% # Example usage
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     # Sample 3
     body_add_fpar(fpar(ftext("Sample 3 Input:", prop = format_label))) %>%
     body_add_fpar(fpar(ftext(as.character(sample3), prop = format_default))) %>%
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     body_add_fpar(fpar(ftext("Sample 3 Output:", prop = format_label))) %>%
-    body_add_fpar(html_parse(sample3)) %>%
+    body_add_fpar(html_parse(sample3)) %>% # Example usage
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     # Sample 4
     body_add_fpar(fpar(ftext("Sample 4 Input:", prop = format_label))) %>%
     body_add_fpar(fpar(ftext(as.character(sample4), prop = format_default))) %>%
     body_add_fpar(fpar(ftext("", prop = format_default))) %>%
     body_add_fpar(fpar(ftext("Sample 4 Output:", prop = format_label))) %>%
-    body_add_fpar(html_parse(sample4))
+    body_add_fpar(html_parse(sample4)) # Example usage
   
-print(doc, target = "HTML Parsing Demo.docx")
+
+doc_path <- "HTML Parsing Demo.docx"
+print(doc, target = doc_path) # Print word doc
+
+# Optionally convert to PDF
+# May need to launch Powershell as admin and run 'Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned'
+convert_to_pdf <- FALSE
+if (convert_to_pdf) {
+  if (!requireNamespace("doconv", quietly = TRUE)) {
+    stop("The 'doconv' package is required to convert to PDF. Please install it first.")
+  }
+  doconv::to_pdf(input = doc_path, output = "HTML Parsing Demo.pdf")
+}

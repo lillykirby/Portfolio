@@ -9,11 +9,11 @@ I hold an M.S. and B.S. in Economics from The University of Texas at Dallas, alo
 This repository serves as a curated collection of my technical work, highlighting projects across statistical analysis, data engineering, automation, and visualization. Most projects are built in **R** and **Python** for data querying and management.
 
 ## Professional Skills
-- **Automated Reporting:** Developing scripts and pipelines that take complicated survey and flight simulator data and turn it into clean, ready-to-share reports without manual rework.
-- **Statistical & Causal Inference:** Applying predictive modeling and hypothesis testing to real-world operational and policy questions.
+- **Automated Reporting:** Developing scripts that take complex survey and flight simulator data and turn it into clean reports without manual writeup.
+- **Statistical & Causal Inference:** Applying predictive modeling and hypothesis testing to operational and policy questions.
 - **Data Cleaning:** Processing large scale Qualtrics surveys, flight simulator datasets, and historical datasets.
-- **QA Automation:** Automating QA checks to catch errors and abnormalities early and ensure data reliability.
-- **Data Visualization:** Designing straightforward charts and summaries that make complex technical findings easy to follow.
+- **QA Automation:** Automating QA checks to flag errors/abnormalities and ensure data reliability.
+- **Data Visualization:** Designing charts and summaries that make complex technical findings easy to follow for non-technical audiences.
 
 ## Technologies
 * **Languages:** R, Python, SQL, LaTeX
